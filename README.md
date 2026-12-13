@@ -53,6 +53,7 @@ Start the application with:
 ```bash
 python app.py
 ```
+An .exe file has also been included for direct execution on Windows.
 
 Enter an Instagram username and click the **Submit** button to view the profile information.
 
