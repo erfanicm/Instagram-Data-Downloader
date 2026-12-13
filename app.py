@@ -20,13 +20,20 @@ insta_username.pack()
 #func
 def get_data():
     insta_obj = instaloader.Instaloader()
+
+    #Profile Picture
     insta_profile = instaloader.Profile.from_username(insta_obj.context,str(insta_username.get()))
     print(insta_profile.profile_pic_url)
-    
+
+    #Followers & Following Count
+    followers_count = insta_profile.followers()
+    Label(app,text=f"Followers Count : {followers_count}").pack()
+    following_count = insta_profile.followees()
+    Label(app,text=f"Following Count : {following_count}").pack()
     
 
 #Button
 Button(app,text="Sumbit",command=get_data).pack()
 
-
-app.mainloop()
+if __name__ == "__main__":
+    app.mainloop()
