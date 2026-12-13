@@ -20,8 +20,20 @@ Label(app,text="Enter Instagram Username :",font=("Arial", 14, "bold")).pack()
 insta_username = Entry(app,width=25,font=("Arial",11))
 insta_username.pack(pady=10)
 
-#func
+labels = []
+
+#function clear labels
+def clear_labels():
+    for lbl in labels:
+        lbl.destroy()
+    labels.clear()
+
+
+#function get_data
 def get_data():
+    #clear labels
+    clear_labels()
+
     #insta_obj
     insta_obj = instaloader.Instaloader()
 
@@ -39,34 +51,53 @@ def get_data():
 
     #Full Name
     full_name = insta_profile.full_name
-    Label(app,text=f"Full Name : {full_name}",font=("Arial",12,"bold")).pack(pady=10)
+    full_name_label = Label(app,text=f"Full Name : {full_name}",font=("Arial",12,"bold"))
+    full_name_label.pack(pady=10)
+    labels.append(full_name_label)
 
     #Followers & Following Count
     followers_count = insta_profile.followers
-    Label(app,text=f"Followers Count : {followers_count}",font=("Arial",12,"bold")).pack(pady=10)
+    followers_count_label = Label(app,text=f"Followers Count : {followers_count}",font=("Arial",12,"bold"))
+    followers_count_label.pack(pady=10)
+    labels.append(followers_count_label)
+
     following_count = insta_profile.followees
-    Label(app,text=f"Following Count : {following_count}",font=("Arial",12,"bold")).pack(pady=10)
+    following_count_label = Label(app,text=f"Following Count : {following_count}",font=("Arial",12,"bold")).pack(pady=10)
+    following_count_label.pack(pady=10)
+    labels.append(following_count_label)
 
     #Biography
     biography = insta_profile.biography
-    Label(app,text=f"Biography : {biography}",font=("Arial",12,"bold")).pack(pady=10)
+    biography_label = Label(app,text=f"Biography : {biography}",font=("Arial",12,"bold"))
+    biography_label.pack(pady=10)
+    labels.append(biography_label)
 
     #Verified Authentication Status & Page Status
     page_status = insta_profile.is_private
     if page_status:
-        Label(app,text="Page Status : This Account is Private.",font=("Arial",12,"bold")).pack(pady=10)
+        page_status_label = Label(app,text="Page Status : This Account is Private.",font=("Arial",12,"bold"))
+        page_status_label.pack(pady=10)
+        labels.append(page_status_label)
     else:
-        Label(app,text="Page Status : This account is not Private.",font=("Arial",12,"bold")).pack(pady=10)
+        page_status_label = Label(app,text="Page Status : This account is not Private.",font=("Arial",12,"bold"))
+        page_status_label.pack(pady=10)
+        labels.append(page_status_label)
 
     verified_status = insta_profile.is_verified
     if verified_status:
-        Label(app,text="Verified Authentication Status : This Account is Verified.",font=("Arial",12,"bold")).pack(pady=10)
+        verified_status_label = Label(app,text="Verified Authentication Status : This Account is Verified.",font=("Arial",12,"bold"))
+        verified_status_label.pack(pady=10)
+        labels.append(verified_status_label)
     else:
-        Label(app,text="Verified Authentication Status : This account is not verified.",font=("Arial",12,"bold")).pack(pady=10)
+        verified_status_label = Label(app,text="Verified Authentication Status : This account is not verified.",font=("Arial",12,"bold"))
+        verified_status_label.pack(pady=10)
+        labels.append(verified_status_label)
 
 
     #Profile Picture
-    Label(app,text="Profile Picture :",font=("Arial",12,"bold")).pack(pady=10)
+    profile_pic_titel = Label(app,text="Profile Picture :",font=("Arial",12,"bold"))
+    profile_pic_titel.pack(pady=10)
+    labels.append(profile_pic_titel)
     profile_picture = insta_profile.profile_pic_url
     try:
         result = requests.get(profile_picture, timeout=10)
@@ -76,6 +107,7 @@ def get_data():
         lbl = Label(app, image=photo)
         lbl.image = photo
         lbl.pack(pady=10)
+        labels.append(lbl)
     except requests.exceptions.RequestException as e :
         messagebox.showerror("Error"f"Failed to load profile picture : {e}")
         return
