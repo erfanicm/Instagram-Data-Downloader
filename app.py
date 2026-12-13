@@ -18,7 +18,7 @@ Label(app,text="Enter Instagram Username :").pack()
 
 #Input
 insta_username = Entry(app,width=25)
-insta_username.pack()
+insta_username.pack(pady=10)
 
 #func
 def get_data():
@@ -31,55 +31,56 @@ def get_data():
             insta_profile = instaloader.Profile.from_username(insta_obj.context,str(insta_username.get()))
             break
         except Exception as e:
-            messagebox.showerror(f"Attempt {t + 1} failed: {e}")
+            messagebox.showerror("Error",f"Attempt {t + 1} failed: {e}")
     else:
         messagebox.showerror("Error","Failed to retrieve Instagram profile after 3 attempts.")
 
         return
 
     #Full Name
-    full_name = insta_profile.full_name()
-    Label(app,text=f"Full Name : {full_name}")
+    full_name = insta_profile.full_name
+    Label(app,text=f"Full Name : {full_name}").pack()
 
     #Followers & Following Count
-    followers_count = insta_profile.followers()
+    followers_count = insta_profile.followers
     Label(app,text=f"Followers Count : {followers_count}").pack()
-    following_count = insta_profile.followees()
+    following_count = insta_profile.followees
     Label(app,text=f"Following Count : {following_count}").pack()
 
     #Biography
-    biography = insta_profile.biography()
-    Label(app,text=f"{biography}").pack()
+    biography = insta_profile.biography
+    Label(app,text=f"Biography : {biography}").pack()
 
     #Verified Authentication Status & Page Status
-    page_status = insta_profile.is_privates()
-    if page_status():
-        Label(app,text="Page Status : This Account is Private.")
+    page_status = insta_profile.is_private
+    if page_status:
+        Label(app,text="Page Status : This Account is Private.").pack()
     else:
-        Label(app,text="Page Status : This account is not Private.")
+        Label(app,text="Page Status : This account is not Private.").pack()
 
-    verified_status = insta_profile.is_verified()
-    if verified_status():
-        Label(app,text="Verified Authentication Status : This Account is Verified.")
+    verified_status = insta_profile.is_verified
+    if verified_status:
+        Label(app,text="Verified Authentication Status : This Account is Verified.").pack()
     else:
-        Label(app,text="Verified Authentication Status : This account is not verified.")
+        Label(app,text="Verified Authentication Status : This account is not verified.").pack()
 
 
     #Profile Picture
-    profile_picture = insta_profile.profile_pic_url()
+    profile_picture = insta_profile.profile_pic_url
     try:
-        result = requests.get(profile_picture)
+        result = requests.get(profile_picture, timeout=10)
+        result.raise_for_status()
+        img = Image.open(BytesIO(result.content)).resize((200, 200))
+        photo = ImageTk.PhotoImage(img)
+        lbl = Label(app, image=photo)
+        lbl.image = photo
+        lbl.pack()
     except requests.exceptions.RequestException as e :
-        messagebox.showerror(f"Failed to load profile picture : {e}")
-
-    img = Image.open(BytesIO(result.content))
-    img = img.resize(200,200)
-    photo = ImageTk.PhotoImage(img)
-    Label(app,image=photo)
-
+        messagebox.showerror("Error"f"Failed to load profile picture : {e}")
+        return
 
 #Button
-Button(app,text="Sumbit",command=get_data).pack()
+Button(app,text="Sumbit",command=get_data).pack(ipadx=25,ipady=2.5,pady=10)
 
 if __name__ == "__main__":
     app.mainloop()
