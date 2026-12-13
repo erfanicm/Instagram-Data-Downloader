@@ -1,17 +1,18 @@
 # Instagram Data Downloader
 
-A small Python project that I made to practice working with Tkinter and the Instaloader library.
-
-The application takes an Instagram username and displays some basic information about the profile.
+The application allows you to enter an Instagram username and view some basic information about the profile, along with its profile picture.
 
 ## Features
 
+- Get the user's full name.
 - Get the number of followers.
 - Get the number of following accounts.
 - Display the user's biography.
-- Check if the account is private or public.
-- Check if the account is verified.
-- Get and display the profile picture.
+- Check whether the account is private or public.
+- Check whether the account is verified.
+- Download and display the profile picture.
+- Retry up to 3 times if retrieving profile information fails.
+- Show error messages when a request fails.
 
 ## Built With
 
