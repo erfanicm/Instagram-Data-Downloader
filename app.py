@@ -14,7 +14,7 @@ app.maxsize(650,700)
 app.minsize(650,700)
 
 #Labal
-Label(app,text="Enter Instagram Username :").pack()
+Label(app,text="Enter Instagram Username :",font=("Arial", 14)).pack()
 
 #Input
 insta_username = Entry(app,width=25)
@@ -39,33 +39,34 @@ def get_data():
 
     #Full Name
     full_name = insta_profile.full_name
-    Label(app,text=f"Full Name : {full_name}").pack()
+    Label(app,text=f"Full Name : {full_name}",font=("Arial",10)).pack(pady=10)
 
     #Followers & Following Count
     followers_count = insta_profile.followers
-    Label(app,text=f"Followers Count : {followers_count}").pack()
+    Label(app,text=f"Followers Count : {followers_count}",font=("Arial",10)).pack(pady=10)
     following_count = insta_profile.followees
-    Label(app,text=f"Following Count : {following_count}").pack()
+    Label(app,text=f"Following Count : {following_count}",font=("Arial",10)).pack(pady=10)
 
     #Biography
     biography = insta_profile.biography
-    Label(app,text=f"Biography : {biography}").pack()
+    Label(app,text=f"Biography : {biography}",font=("Arial",10)).pack(pady=10)
 
     #Verified Authentication Status & Page Status
     page_status = insta_profile.is_private
     if page_status:
-        Label(app,text="Page Status : This Account is Private.").pack()
+        Label(app,text="Page Status : This Account is Private.",font=("Arial",10)).pack(pady=10)
     else:
-        Label(app,text="Page Status : This account is not Private.").pack()
+        Label(app,text="Page Status : This account is not Private.",font=("Arial",10)).pack(pady=10)
 
     verified_status = insta_profile.is_verified
     if verified_status:
-        Label(app,text="Verified Authentication Status : This Account is Verified.").pack()
+        Label(app,text="Verified Authentication Status : This Account is Verified.",font=("Arial",10)).pack(pady=10)
     else:
-        Label(app,text="Verified Authentication Status : This account is not verified.").pack()
+        Label(app,text="Verified Authentication Status : This account is not verified.",font=("Arial",10)).pack(pady=10)
 
 
     #Profile Picture
+    Label(app,text="Profile Picture :",font=("Arial",10)).pack(pady=10)
     profile_picture = insta_profile.profile_pic_url
     try:
         result = requests.get(profile_picture, timeout=10)
@@ -74,7 +75,7 @@ def get_data():
         photo = ImageTk.PhotoImage(img)
         lbl = Label(app, image=photo)
         lbl.image = photo
-        lbl.pack()
+        lbl.pack(pady=10)
     except requests.exceptions.RequestException as e :
         messagebox.showerror("Error"f"Failed to load profile picture : {e}")
         return
