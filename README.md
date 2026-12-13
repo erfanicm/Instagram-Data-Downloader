@@ -24,7 +24,7 @@ The application allows you to enter an Instagram username and view some basic in
 
 ## Screenshot of the application interface 
 
-![Screenshot](https://raw.githubusercontent.com/erfanicm/Instagram-Data-Downloader/main/screenshots/screenshot.png)
+<img src="https://raw.githubusercontent.com/erfanicm/Instagram-Data-Downloader/main/screenshots/screenshot.png" width="500">
 
 ## Installation
 
