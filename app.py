@@ -22,10 +22,24 @@ insta_username.pack()
 
 #func
 def get_data():
+    #insta_obj
     insta_obj = instaloader.Instaloader()
 
     #Insta_Profile_Data
-    insta_profile = instaloader.Profile.from_username(insta_obj.context,str(insta_username.get()))
+    for t in range(3):
+        try:
+            insta_profile = instaloader.Profile.from_username(insta_obj.context,str(insta_username.get()))
+            break
+        except Exception as e:
+            messagebox.showerror(f"Attempt {t + 1} failed: {e}")
+    else:
+        messagebox.showerror("Error","Failed to retrieve Instagram profile after 3 attempts.")
+
+        return
+
+    #Full Name
+    full_name = insta_profile.full_name()
+    Label(app,text=f"Full Name : {full_name}")
 
     #Followers & Following Count
     followers_count = insta_profile.followers()
@@ -50,9 +64,14 @@ def get_data():
     else:
         Label(app,text="Verified Authentication Status : This account is not verified.")
 
+
     #Profile Picture
     profile_picture = insta_profile.profile_pic_url()
-    result = requests.get(profile_picture)
+    try:
+        result = requests.get(profile_picture)
+    except requests.exceptions.RequestException as e :
+        messagebox.showerror(f"Failed to load profile picture : {e}")
+
     img = Image.open(BytesIO(result.content))
     img = img.resize(200,200)
     photo = ImageTk.PhotoImage(img)
