@@ -30,6 +30,10 @@ def get_data():
     Label(app,text=f"Followers Count : {followers_count}").pack()
     following_count = insta_profile.followees()
     Label(app,text=f"Following Count : {following_count}").pack()
+
+    #Biography
+    biography = insta_profile.biography()
+    Label(app,text=f"{biography}").pack()
     
 
 #Button
