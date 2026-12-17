@@ -63,4 +63,4 @@ Enter an Instagram username and click the **Submit** button to view the profile 
 **Erfan**
 
 - GitHub: [@erfanicm](https://github.com/erfanicm)
-- Email: erfanicmohamadi@gmain.com
+- Email: erfanicmohamadi@gmail.com
